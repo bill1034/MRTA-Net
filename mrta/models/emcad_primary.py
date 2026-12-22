@@ -1,8 +1,3 @@
-"""Wrapper of EMCAD commit 26c9c31; does not modify or redistribute source.
-
-Official EMCADNet construction/forward wiring is preserved for PVTv2-B2.
-See external EMCAD LICENSE (UT Austin Research License).
-"""
 from pathlib import Path
 import torch
 from torch import nn
