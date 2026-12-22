@@ -1,7 +1,3 @@
-"""External official ABD UNet, commit 4efd525. License absent upstream.
-
-No ABD source is copied here; local wrapper exposes encoder taps unchanged.
-"""
 from torch import nn
 from .upstream import upstream
 

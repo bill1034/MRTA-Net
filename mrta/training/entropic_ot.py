@@ -4,7 +4,6 @@ from torch import nn
 from torch.nn import functional as F
 
 class EntropicOT(nn.Module):
-    """Cross-branch entropic transport cost; no debiased self-cost solves."""
     def __init__(self):
         super().__init__()
         self.proj_p=nn.Conv2d(128,32,1); self.proj_c=nn.Conv2d(128,32,1)
@@ -17,7 +16,7 @@ class EntropicOT(nn.Module):
 
     def forward(self,fp,fc,selected):
         with torch.autocast(device_type=fp.device.type,enabled=False):
-            # Nonfinite feature input must not leave NaNs in skipped gradients.
+            # Keep skipped gradients finite.
             if not torch.isfinite(fp).all() or not torch.isfinite(fc).all():
                 self.ot_skipped_nonfinite+=1
                 return torch.nan_to_num(fp).sum()*0+torch.nan_to_num(fc).sum()*0

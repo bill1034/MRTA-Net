@@ -1,4 +1,3 @@
-"""External, unmodified upstream modules; exact source identities are enforced."""
 import importlib.util
 import sys
 from pathlib import Path

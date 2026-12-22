@@ -50,7 +50,6 @@ class MarkovPatchBank:
             if old is not None and step-old['last_update_step']>512: prior=.9*prior+.1*self.initial
             rho=(v*torch.tensor([.25,.20,.25,.15,.15])).sum().clamp(1e-6,1-1e-6)
             logp=(prior@self.transition).clamp_min(1e-30).log()-(rho-self.centers).square()/(2*self.sigma**2)
-            # EMA momentum unspecified by design: explicit fixed .9, logged in config.
             ema=v if old is None else .9*old['ema_observations']+.1*v
             self.records[k]={'posterior':logp.softmax(0),'ema_observations':ema,'last_update_step':step}
         self.pending.clear(); self.completed_step=step

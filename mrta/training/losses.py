@@ -31,7 +31,7 @@ def boundary(p):
         k=p.new_tensor([[-1,0,1],[-2,0,2],[-1,0,1]]).reshape(1,1,3,3)
         pad=F.pad(p,(1,1,1,1),mode='replicate')
         gx=F.conv2d(pad,k); gy=F.conv2d(pad,k.transpose(-1,-2))
-        # Avoid sqrt(0) infinite derivative; subtract epsilon floor.
+        # Stabilize the derivative at zero and preserve zero magnitude.
         mag=(gx.square()+gy.square()+1e-12).sqrt()-1e-6
         return (mag/mag.amax((-1,-2),keepdim=True).clamp_min(1e-6)).clamp(0,1)
 
