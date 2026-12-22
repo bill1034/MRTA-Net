@@ -23,7 +23,7 @@ MRTA-Net 是一种半监督超声图像分割方法。训练时，两个分支�
 
 ## 快速检查
 
-请在独立的 Python 3.11 环境中从仓库根目录执行下列命令。请遵循 [EMCAD](https://github.com/SLDGroup/EMCAD) 和 [ABD](https://github.com/chy-upc/ABD) 的原始使用条款。加载器会检查上游文件的 SHA-256，请保留原始换行符。
+请在独立的 Python 3.11 环境中从仓库根目录执行下列命令。请遵循 [EMCAD](https://github.com/SLDGroup/EMCAD) 和 [ABD](https://github.com/chy-upc/ABD) 的原始使用条款。请使用来源可信的本地文件。
 
 ```bash
 python -m pip install torch==2.7.0 torchvision==0.22.0 timm==0.9.16 numpy==1.26.4

@@ -25,7 +25,7 @@ This release contains the model and component functions. The training loop, data
 
 ## Quick start
 
-Use Python 3.11 in a clean environment. Run from the repository root. The wrappers verify upstream files by SHA-256. Keep their original line endings and follow the respective [EMCAD](https://github.com/SLDGroup/EMCAD) and [ABD](https://github.com/chy-upc/ABD) terms.
+Use Python 3.11 in a clean environment. Run from the repository root. Use trusted local copies and follow the respective [EMCAD](https://github.com/SLDGroup/EMCAD) and [ABD](https://github.com/chy-upc/ABD) terms.
 
 ```bash
 python -m pip install torch==2.7.0 torchvision==0.22.0 timm==0.9.16 numpy==1.26.4

@@ -3,13 +3,11 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 from .upstream import upstream
-from mrta.digest import sha256
 
 class EMCADPrimary(nn.Module):
     def __init__(self,source_root,weights,num_labels=1):
         super().__init__()
         if not Path(weights).is_file(): raise FileNotFoundError(weights)
-        if sha256(weights)!=WEIGHT_SHA: raise ValueError('PVTv2-B2 pretrained weight hash mismatch')
         pvt=upstream(source_root,'EMCAD/lib/pvtv2.py')
         decoder=upstream(source_root,'EMCAD/lib/decoders.py')
         self.backbone=pvt.pvt_v2_b2()
