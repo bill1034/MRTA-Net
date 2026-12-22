@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/README.md
+!/README_zh-CN.md
+!/mrta-net-framework.svg
+!/mrta/
+!/mrta/models/
+!/mrta/training/
+!/mrta/**/*.py
