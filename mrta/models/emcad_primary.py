@@ -5,8 +5,6 @@ from torch.nn import functional as F
 from .upstream import upstream
 from mrta.digest import sha256
 
-WEIGHT_SHA='80711cd1b37ffba12bec6c7a2a7c54efe2315ed635e6d2055fd51c3e909ede4d'
-
 class EMCADPrimary(nn.Module):
     def __init__(self,source_root,weights,num_labels=1):
         super().__init__()
