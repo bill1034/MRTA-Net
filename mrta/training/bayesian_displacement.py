@@ -32,7 +32,6 @@ def select_pairs(recipient_post,donor_post,recipient_prob,donor_prob,agreement,d
             recipient=int(score.argmax())
         else:
             recipient=int(recipient_post[b,:,2:].sum(-1).argmin())
-        # Ambiguous regions can accept either class.
         recipient_fg=recipient_prob[b,recipient,1]
         if recipient_fg>=.10: candidates=[j for j in candidates if fg[j]>=.10]
         elif recipient_fg<=.05: candidates=[j for j in candidates if fg[j]<=.05]

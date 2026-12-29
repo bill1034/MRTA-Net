@@ -1,0 +1,4 @@
+torch==2.7.0
+torchvision==0.22.0
+timm==0.9.16
+numpy==1.26.4

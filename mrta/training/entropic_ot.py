@@ -16,7 +16,6 @@ class EntropicOT(nn.Module):
 
     def forward(self,fp,fc,selected):
         with torch.autocast(device_type=fp.device.type,enabled=False):
-            # Keep skipped gradients finite.
             if not torch.isfinite(fp).all() or not torch.isfinite(fc).all():
                 self.ot_skipped_nonfinite+=1
                 return torch.nan_to_num(fp).sum()*0+torch.nan_to_num(fc).sum()*0

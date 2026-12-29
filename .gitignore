@@ -7,3 +7,11 @@
 !/mrta/models/
 !/mrta/training/
 !/mrta/**/*.py
+
+!/requirements.txt
+!/examples/
+!/examples/*.py
+!/docs/
+!/docs/emrm.pdf
+!/docs/pbrd.pdf
+!/docs/atc.pdf
